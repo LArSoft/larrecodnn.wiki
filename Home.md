@@ -6,6 +6,10 @@ The repository is on [github](https://github.com/LArSoft/larrecodnn)
 
 The initial commit supports tensorflow and trtis_clients.
 
+## updating to tensorflow v2_6_0
+
+[tensorsflow v2_6_0 notes](tensorflow_v2_6_0)
+
 ##  Creating larrecodnn
 
 larrecodnn was created from larreco/RecoAlg/ImagePatternAlgs
