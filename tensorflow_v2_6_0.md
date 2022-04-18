@@ -10,8 +10,15 @@ Some packages that tensorflow needs were built with spack.  These are installed 
 
 We strongly recommend using ups products and spack packages from `/cvmfs/larsoft.opensciencegrid.org`.  In the event this is not possible, `pullProducts` will have options to allow initializing and installing the spack packages area.
 
-## building a larsoft release
-
-At this time, buildFW has no knowledge of spack packages.  The initial tensorflow Jenkins build has mechanisms in place to install a packages directory.  However, when building a new larsoft release, buildFW will simply pull in the prebuilt tensorflow.  As a first temporary fix, a [special build script](https://github.com/LArSoft/larutils/blob/develop/buildScripts/build-larsoft-with-spack.sh) is available to install and populate a spack packages directory in the Jenkins working directory.
+### bundle manifests
 
 The plan is to add a spack instruction line to the manifest for each of the 3 required spack packages.
+
+## building a larsoft release with tensorflow
+
+At this time, buildFW has no knowledge of spack packages. 
+
+For the first pass, we simply setup the cvmfs spack products area and used it when building [larsoft v09_47_00_01](https://larsoft.github.io/LArSoftWiki/releases/ReleaseNotes09470001), which is the test release for larsoft with tensorflow v2_6_0.
+
+The initial tensorflow Jenkins build has mechanisms in place to install a packages directory.  However, when building a new larsoft release, buildFW will simply pull in the prebuilt tensorflow.  As a first temporary fix, a [special build script](https://github.com/LArSoft/larutils/blob/develop/buildScripts/build-larsoft-with-spack.sh) is available to install and populate a spack packages directory in the Jenkins working directory.  This script is NOT for use outside of a Jenkins build.
+
