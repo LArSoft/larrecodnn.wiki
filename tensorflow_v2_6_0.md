@@ -58,6 +58,7 @@ add_spack_command spack module ups_table refresh -y libjpeg-turbo@2.1.0 libpng@1
 - Notes
   - buildFW will create a spack package directory under the working build directory.
   - By default, `add_spack_command` will execute the command and add it to the manifest.
+    - If you do not want to have the command executed, use `add_spack_command -n`.
   - buildFW will not add `init_spack` to the manifest
 
 ### the tensorflow config
