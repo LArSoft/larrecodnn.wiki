@@ -2,9 +2,23 @@
 
 ## using a release of larrecodnn built with tensorflow v2_6_0
 
-Tensorflow  v2_6_0 is built with eigen v3_4_0.  Current LArSoft CMakeLists.txt files contain `find_package (Eigen3 3.3...3.3.9  ....`.  When updating, please remove `3.3...3.3.9` from the find_package call.
+- Some packages that tensorflow needs were built with spack.  
+  - These are installed using spack-to-ups in `/cvmfs/larsoft.opensciencegrid.org/packages`.
+- We have provided `/cvmfs/larsoft.opensciencegrid.org/setup_larsoft.sh`, to be used instead of `/cvmfs/larsoft.opensciencegrid.org/products/setup`.
+- Please replace `source /cvmfs/larsoft.opensciencegrid.org/products/setup` with `source /cvmfs/larsoft.opensciencegrid.org/setup_larsoft.sh`.
+  - This script contains 2 lines:
+```
+source /cvmfs/larsoft.opensciencegrid.org/products/setup
+export PRODUCTS=$PRODUCTS:/cvmfs/larsoft.opensciencegrid.org/packages
+```
 
-Some packages that tensorflow needs were built with spack.  These are installed using spack-to-ups in `/cvmfs/larsoft.opensciencegrid.org/packages`.  We have provided `/cvmfs/larsoft.opensciencegrid.org/setup_larsoft.sh`, to be used instead of `/cvmfs/larsoft.opensciencegrid.org/products/setup`.  Note that `setup_larsoft.sh` has only 2 lines.  It will source the products setup and append the packages directory to PRODUCTS.
+- tensorflow v2_6_0 is built with eigen v3_4_0
+  - Please make the following change where needed.
+```diff
+-find_package (Eigen3 3.3...3.3.9 REQUIRED NO_MODULE)
++find_package (Eigen3 REQUIRED NO_MODULE)
+```
+
 
 ## installing products
 
