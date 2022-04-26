@@ -22,11 +22,25 @@ export PRODUCTS=$PRODUCTS:/cvmfs/larsoft.opensciencegrid.org/packages
 
 ## installing products
 
-We strongly recommend using ups products and spack packages from `/cvmfs/larsoft.opensciencegrid.org`.  In the event this is not possible, `pullProducts` will have options to allow initializing and installing the spack packages area.
+We strongly recommend using ups products and spack packages from `/cvmfs/larsoft.opensciencegrid.org`.  In the event this is not possible, use `pullProducts -S <spack package directory>` 
 
 ### bundle manifests
 
-The plan is to add a spack instruction line to the manifest for each of the 3 required spack packages.
+Manifests that support tensorflow v2_6_0 should be built with buildFW 6.02.02 and later.  
+Expect to see the following lines.
+```
+# Specify version to bootstrap and setup UPS.
+check_ups v6_0_8
+
+# initialize spack
+init_spack
+# add spack packages here
+add_spack_command spack install --cache-only libpng@1.6.37%gcc@4.8.5 arch=x86_64
+add_spack_command spack install --cache-only libjpeg-turbo@2.1.0%gcc@4.8.5 arch=x86_64
+add_spack_command spack install --cache-only giflib@5.2.1%gcc@4.8.5 arch=x86_64
+add_spack_command spack module ups_version refresh -y libjpeg-turbo@2.1.0 libpng@1.6.37 giflib@5.2.1 zlib@1.2.7
+add_spack_command spack module ups_table refresh -y libjpeg-turbo@2.1.0 libpng@1.6.37 giflib@5.2.1 zlib@1.2.7
+```
 
 ## building a larsoft release with tensorflow
 
