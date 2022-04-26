@@ -55,6 +55,7 @@ add_spack_command spack install --cache-only giflib@5.2.1%gcc@4.8.5 arch=x86_64
 add_spack_command spack module ups_version refresh -y libjpeg-turbo@2.1.0 libpng@1.6.37 giflib@5.2.1 zlib@1.2.7
 add_spack_command spack module ups_table refresh -y libjpeg-turbo@2.1.0 libpng@1.6.37 giflib@5.2.1 zlib@1.2.7
 ```
+- Notes
   - buildFW will create a spack package directory under the working build directory.
   - By default, `add_spack_command` will execute the command and add it to the manifest.
   - buildFW will not add `init_spack` to the manifest
