@@ -40,7 +40,7 @@ spack_command spack module ups_version refresh -y libjpeg-turbo@2.1.0 libpng@1.6
 spack_command spack module ups_table refresh -y libjpeg-turbo@2.1.0 libpng@1.6.37 giflib@5.2.1 zlib@
 ```
 
-## building a larsoft release with tensorflow v2_6_0
+## building a larsoft release distribution with tensorflow v2_6_0
 
 - Please use buildFW 6.02.02 or later.
 - The following lines should be near the top of the build config file.
