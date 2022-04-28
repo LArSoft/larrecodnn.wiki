@@ -30,7 +30,7 @@ export PRODUCTS=$PRODUCTS:/cvmfs/larsoft.opensciencegrid.org/packages
 
 ### bundle manifests
 
-Manifests that support tensorflow v2_6_0 should be built with buildFW 6.02.02 and later.  
+Manifests that support tensorflow v2_6_0 can be created with buildFW 6.02.02 and later.  
 Expect to see the following lines.
 ```
 spack_command spack install --cache-only libpng@1.6.37%gcc@4.8.5 arch=x86_64
