@@ -26,7 +26,7 @@ export PRODUCTS=$PRODUCTS:/cvmfs/larsoft.opensciencegrid.org/packages
 - In the event this is not possible, use `pullProducts -S <spack package directory>` 
   - This is supported in pullProducts 2.03.01 and later.
   - The spack package directory must exist, but it can be empty.  pullProducts will initialize the spack package directory if necessary.
-  - At this time, only the test release (v09_47_00_01) is available.  The manifests for this release do not contain the instructions to install spack packages.  Please contact the SciSoft Team if you need to make a local install.
+- _**IMPORTANT:**_ When installing experiment code, please use pullProducts 2.04.00 or later.  This release of pullProducts will ignore the spack commands described below if -S is not specified.
 
 #### bundle manifests
 
