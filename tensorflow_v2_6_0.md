@@ -28,6 +28,15 @@ export PRODUCTS=$PRODUCTS:/cvmfs/larsoft.opensciencegrid.org/packages
   - The spack package directory must exist, but it can be empty.  pullProducts will initialize the spack package directory if necessary.
 - _**IMPORTANT:**_ When installing experiment code, please use pullProducts 2.04.00 or later.  This release of pullProducts will ignore the spack commands described below if -S is not specified.
 
+#### recent problems
+
+Packages on the default spack mirror have been updated and cannot be used at this time (Jan. 2023).  Please set the spack mirror.
+```
+spack mirror add --scope site fnal https://spack-cache-1.fnal.gov/binaries/
+spack buildcache keys --install --force
+spack buildcache keys --trust
+```
+
 #### bundle manifests
 
 Manifests that support tensorflow v2_6_0 can be created with buildFW 6.02.02 and later.  
