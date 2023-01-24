@@ -30,7 +30,7 @@ export PRODUCTS=$PRODUCTS:/cvmfs/larsoft.opensciencegrid.org/packages
 
 #### recent problems
 
-Packages on the default spack mirror have been updated and cannot be used at this time (Jan. 2023).  Please set the spack mirror.
+In some cases it may be necessary to explicitly set the spack mirror.
 ```
 spack mirror add --scope site fnal https://spack-cache-1.fnal.gov/binaries/
 spack buildcache keys --install --force
